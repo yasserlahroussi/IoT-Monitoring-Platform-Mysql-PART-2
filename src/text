@@ -1,0 +1,15 @@
+rquire_once('./connection.php) dar fiche php fih ga3 lesconnexion
+
+location jabha f m3a data nixan
+
+
+mysqli_fetch_all katkhod 2 params array & style 
+($result,mysli_assoc)
+foreach($all as value){
+    katwali hadi dyal value
+}
+
+foreach
+ka looop 
+QUERY FETCH ALL 
+?? ""
