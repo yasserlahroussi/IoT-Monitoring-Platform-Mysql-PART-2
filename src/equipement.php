@@ -177,7 +177,7 @@ if ($_POST["action"] === "delete") {
               <td class="px-4 py-3 font-medium text-slate-900" name="test"><?echo $row["nom"]?></td>
               <td class="px-4 py-3 font-mono text-slate-600"><?echo $row["numero"]?></td>
               <td class="px-4 py-3"><span class="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700"><? echo $row["etat"]?></span></td>
-              <td class="px-4 py-3 text-slate-600"><?echo $row["location"];?></td>
+              <td class="px-4 py-3 text-slate-600"><?echo htmlspecialchars($row["location"]);?></td>
               <td class="px-4 py-3 text-right">
               <form method="GET" action="modify.php" class="inline">
                   <input type="hidden" name="id" value="<?= $row["id_devise"] ?>">

@@ -74,9 +74,10 @@ $total_location  = mysqli_num_rows($test);
             <select id="edit-state" name="state_modify" required value="<?echo $row["etat"]?>"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200">
                     
-              <option value="En ligne" <? if ($modify["state_modify"] == "En ligne" || $row["etat"] == "En ligne") echo "selected"?>>En ligne</option>
-              <option value="Hors ligne" <? if ($modify["state_modify"] == "Hors ligne" || $row["etat"] == "Hors ligne") echo "selected"?>>Hors ligne</option>
-              <option value="En maintenance" <? if ($modify["state_modify"] == "En maintenance" || $row["etat"] == "En maintenance") echo "selected"?>>En maintenance</option>
+              <? $etat = $modify["state_modify"] ?? $row["etat"]; ?>
+<option value="En ligne" <? if ($etat == "En ligne") echo "selected" ?>>En ligne</option>
+<option value="Hors ligne" <? if ($etat == "Hors ligne") echo "selected" ?>>Hors ligne</option>
+<option value="En maintenance" <? if ($etat == "En maintenance") echo "selected" ?>>En maintenance</option>
             </select>
           </div>
           <div>
@@ -98,9 +99,11 @@ $total_location  = mysqli_num_rows($test);
             </select>
           </div>
           <div class="flex items-center justify-end gap-3 pt-2">
-            <button type="button" data-tab="liste" class="tab-btn rounded-lg border border-slate-300 px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
             <button type="submit" class="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-white shadow hover:bg-amber-600">Mettre à jour</button>
           </div>
+        </form>
+        <form action="equipement.php" method="GET">
+  <button type="submit" data-tab="liste" class="tab-btn rounded-lg border border-slate-300 px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
         </form>
       </div>
     </section>
