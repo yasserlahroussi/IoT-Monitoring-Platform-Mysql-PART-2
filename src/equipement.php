@@ -69,6 +69,8 @@ if ($_POST["action"]=="ajoute") {
   header("Location: $retour_creation");
     exit;
   }
+        header('Location: equipement.php');
+    exit;
 
 }
 if ($_POST["action"]=="modify") {
